@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Менеджер Паролей</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+</head>
+<body>
+    <header>
+        <h1>Менеджер Паролей</h1>
+    </header>
+
+    <main>
+        <section id="generator-section" class="card">
+            <h2>Генератор паролей</h2>
+            <div class="form-group">
+                <label for="length">Длина: <span id="length-val">12</span></label>
+                <input type="range" id="length" min="6" max="32" value="12">
+            </div>
+            <div class="checkbox-group">
+                <label><input type="checkbox" id="uppercase" checked> A-Z</label>
+                <label><input type="checkbox" id="numbers" checked> 0-9</label>
+                <label><input type="checkbox" id="symbols" checked> !@#</label>
+            </div>
+            <button id="generate-btn" class="btn secondary">Сгенерировать</button>
+            <div class="result-container">
+                <input type="text" id="generated-password" readonly placeholder="Пароль появится здесь">
+                <button id="copy-btn" class="btn-icon" title="Копировать">📋</button>
+            </div>
+        </section>
+
+        <section id="add-section" class="card">
+            <h2>Добавить пароль</h2>
+            <form id="add-form">
+                <div class="form-group">
+                    <label for="site-url">URL сайта</label>
+                    <input type="url" id="site-url" placeholder="https://example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="username">Логин / Email</label>
+                    <input type="text" id="username" placeholder="user@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="password" required>
+                        <button type="button" id="toggle-password" class="btn-icon">👁️</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn primary">Сохранить</button>
+            </form>
+        </section>
+
+        <section id="list-section">
+            <h2>Сохраненные пароли</h2>
+            <div id="password-list">
+                <p class="empty-state">Нет сохраненных паролей</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
